@@ -1,0 +1,897 @@
+/* =====================================
+   RUNOVA - COMPLETE MAIN DESIGN
+===================================== */
+
+:root {
+    --bg: #080808;
+    --card: #171717;
+    --card-light: #252525;
+    --border: #303030;
+    --white: #ffffff;
+    --gray: #999999;
+    --muted: #666666;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 100px;
+}
+
+/* =====================================
+   LOGIN / SIGN UP / RESET
+===================================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 18px;
+    background: radial-gradient(circle at top, #242424 0%, #080808 55%);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-brand {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-brand .brand-icon {
+    display: inline-block;
+    background: var(--white);
+    color: var(--bg);
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.auth-brand h1 {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+.auth-brand p {
+    color: var(--gray);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 8px;
+}
+
+.auth-section {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid #353535;
+    border-radius: 22px;
+    padding: 30px 25px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .5);
+    animation: authAppear .35s ease;
+}
+
+@keyframes authAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-section h2 {
+    font-size: 26px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.auth-section > p:not(.auth-switch) {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.auth-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-section label {
+    color: #cccccc;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.auth-section input {
+    width: 100%;
+    padding: 15px;
+    background: #101010;
+    color: white;
+    border: 1px solid #353535;
+    border-radius: 11px;
+    outline: none;
+    font-size: 14px;
+    transition: .2s ease;
+}
+
+.auth-section input:focus {
+    border-color: white;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.07);
+}
+
+.auth-section input::placeholder {
+    color: #666;
+}
+
+.auth-section form button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 12px;
+    background: white;
+    color: #080808;
+    border: none;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.auth-section form button:hover {
+    background: #dddddd;
+    transform: translateY(-2px);
+}
+
+.auth-section form button:active {
+    transform: scale(.97);
+    background: #cccccc;
+}
+
+.auth-section button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* FORGOT PASSWORD */
+
+.text-button {
+    display: inline-block;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 12px;
+    text-decoration: underline;
+    padding: 8px 0;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.text-button:hover {
+    color: #bbbbbb;
+}
+
+/* SIGNUP PROMPT */
+
+.signup-prompt {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #303030;
+    text-align: center;
+}
+
+.signup-prompt p {
+    color: #999999;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+/* CREATE AN ACCOUNT BUTTON */
+
+.signup-button {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 18px;
+    background: #ffffff;
+    color: #080808;
+    border: 1px solid #ffffff;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    position: relative;
+    z-index: 5;
+    pointer-events: auto;
+    transition: all .25s ease;
+}
+
+.signup-button:hover {
+    background: #252525;
+    color: #ffffff;
+    border-color: #555555;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(255,255,255,.08);
+}
+
+.signup-button:active {
+    transform: scale(.97);
+    background: #444444;
+}
+
+.signup-button:focus-visible,
+.text-button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+/* BACK TO LOGIN */
+
+#showLoginBtn,
+#backToLoginBtn {
+    margin-top: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* AUTH MESSAGE */
+
+#authMessage {
+    color: white;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   APP HEADER
+===================================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #252525;
+    background: #080808;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.brand-icon {
+    background: #ffffff;
+    color: #080808;
+    padding: 8px 12px;
+    border-radius: 9px;
+}
+
+.profile {
+    color: #999999;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    padding: 25px 20px;
+}
+
+/* WELCOME */
+
+.welcome {
+    margin: 20px 0 30px;
+}
+
+.subtitle {
+    color: #999999;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.welcome h1 {
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: 900;
+    margin-bottom: 14px;
+}
+
+.welcome p:last-child {
+    color: #999999;
+    font-size: 14px;
+}
+
+/* DISTANCE CARD */
+
+.distance-card {
+    background: #171717;
+    border: 1px solid #292929;
+    border-radius: 20px;
+    padding: 24px 20px;
+}
+
+.label {
+    color: #999999;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.distance {
+    font-size: 64px;
+    font-weight: 900;
+    margin: 12px 0 25px;
+}
+
+.distance small {
+    font-size: 18px;
+    color: #999999;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stats div {
+    background: #252525;
+    padding: 16px 12px;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.stats p {
+    color: #999999;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.stats h2 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+/* RUN BUTTONS */
+
+.run-controls {
+    margin: 25px 0;
+    text-align: center;
+}
+
+.run-controls button {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+#startBtn {
+    background: #ffffff;
+    color: #080808;
+}
+
+#startBtn:active {
+    background: #cccccc;
+    transform: scale(.98);
+}
+
+#stopBtn {
+    background: #292929;
+    color: #ffffff;
+}
+
+#stopBtn:active {
+    background: #444444;
+    transform: scale(.98);
+}
+
+button:disabled {
+    opacity: 0.35;
+}
+
+#gpsStatus {
+    color: #999999;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* MAP */
+
+.map-section,
+.history-section {
+    margin-top: 32px;
+}
+
+.map-section h2,
+.history-section h2 {
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+#map {
+    height: 230px;
+    background: #171717;
+    border: 1px solid #292929;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: #888888;
+    font-size: 12px;
+}
+
+/* HISTORY */
+
+#history {
+    background: #171717;
+    border: 1px solid #292929;
+    border-radius: 15px;
+    padding: 20px;
+    color: #999999;
+    font-size: 13px;
+}
+
+/* ACTIVITY CARDS */
+
+.activity-card {
+    background: #202020;
+    border: 1px solid #303030;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 12px;
+    transition: .2s ease;
+}
+
+.activity-card h3 {
+    color: #ffffff;
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.activity-card p {
+    color: #999999;
+    font-size: 12px;
+}
+
+/* PROFILE */
+
+#profilePage {
+    color: white;
+}
+
+#profilePage h2 {
+    margin-bottom: 15px;
+}
+
+#profilePage p {
+    color: #999999;
+    line-height: 1.7;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 82px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    background: #101010;
+    border-top: 1px solid #292929;
+    z-index: 1000;
+}
+
+.bottom-nav .nav-btn {
+    flex: 1;
+    max-width: 115px;
+    min-height: 54px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 5px;
+    background: transparent;
+    color: #888888;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: none;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.bottom-nav .nav-btn span {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.bottom-nav .nav-btn.active {
+    background: #ffffff;
+    color: #080808;
+    border-color: #ffffff;
+}
+
+.bottom-nav .nav-btn:not(.active) {
+    background: transparent;
+    color: #888888;
+}
+
+.bottom-nav .nav-btn:active {
+    transform: scale(0.94);
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 380px) {
+    .auth-section {
+        padding: 25px 18px;
+    }
+
+    .welcome h1 {
+        font-size: 30px;
+    }
+
+    .distance {
+        font-size: 54px;
+    }
+
+    .stats h2 {
+        font-size: 16px;
+    }
+
+    .bottom-nav {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .bottom-nav .nav-btn {
+        max-width: 105px;
+        font-size: 9px;
+    }
+}
+
+/* =====================================
+   RUNOVA - LOGOUT BUTTON DESIGN
+===================================== */
+
+#logoutBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 52px;
+    padding: 15px 20px;
+    margin: 25px 0;
+
+    background: #171717;
+    color: #ff5252;
+
+    border: 1px solid #662b2b;
+    border-radius: 14px;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+#logoutBtn:hover {
+    background: #c62828;
+    color: #ffffff;
+    border-color: #ff5252;
+
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(255, 0, 0, .20);
+}
+
+#logoutBtn:active {
+    background: #7f1d1d;
+    transform: scale(.97);
+}
+
+#logoutBtn:focus-visible {
+    outline: 2px solid #ff5252;
+    outline-offset: 4px;
+}
+
+#logoutBtn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ACTIVITY MODE */
+
+.activity-mode {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.activity-mode label {
+    display: block;
+    color: #999999;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.activity-mode select {
+    width: 100%;
+    padding: 14px;
+    background: #171717;
+    color: #ffffff;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+.activity-mode select:focus {
+    border-color: #ffffff;
+}
+
+.activity-mode select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   RUNOVA - FULL SCREEN RESPONSIVE FIX
+===================================== */
+
+/* Prevent unwanted horizontal scrolling */
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+}
+
+/* FULL WIDTH APPLICATION */
+#appShell {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* HEADER */
+.header {
+    width: 100%;
+    padding: 18px 5%;
+}
+
+/* DASHBOARD CONTAINER */
+.container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 25px 5%;
+}
+
+/* AUTHENTICATION */
+.auth-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 25px 18px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 450px;
+}
+
+/* WELCOME */
+.welcome h1 {
+    font-size: clamp(30px, 6vw, 44px);
+}
+
+/* DISTANCE */
+.distance {
+    font-size: clamp(48px, 10vw, 70px);
+}
+
+/* MAP */
+.map-section {
+    width: 100%;
+}
+
+#map {
+    width: 100%;
+    height: clamp(280px, 55vw, 420px);
+    padding: 0;
+}
+
+/* RUN CONTROLS */
+.run-controls,
+.activity-mode {
+    width: 100%;
+}
+
+/* BOTTOM NAVIGATION */
+.bottom-nav {
+    width: 100%;
+    left: 0;
+    right: 0;
+}
+
+/* TABLET AND DESKTOP */
+@media (min-width: 768px) {
+    .container {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .distance-card,
+    .run-controls,
+    .map-section,
+    .history-section {
+        max-width: 100%;
+    }
+
+    #map {
+        height: 450px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .header {
+        padding: 16px;
+    }
+
+    #map {
+        height: 280px;
+    }
+}
+
+
+/* ACTIVITY DETAILS MODAL */
+
+.activity-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.activity-modal[hidden] {
+    display: none;
+}
+
+.activity-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #171717;
+    border: 1px solid #303030;
+    border-radius: 18px;
+    padding: 24px;
+    color: white;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.activity-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 22px 0;
+    text-align: center;
+}
+
+.activity-detail-stats h3 {
+    color: #2196F3;
+    font-size: 17px;
+}
+
+.activity-detail-stats p {
+    color: #999;
+    font-size: 10px;
+}
+
+#activityDetailMap {
+    width: 100%;
+    height: 280px;
+    border-radius: 12px;
+    margin-top: 12px;
+    background: #252525;
+}

@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080808">
+
+    <title>RUNOVA | Track Every Kilometer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION PAGE -->
+    <main id="authPage" class="auth-page">
+
+        <div class="auth-container">
+
+            <div class="auth-brand">
+                <span class="brand-icon">R</span>
+                <h1>RUNOVA</h1>
+                <p>TRACK EVERY KILOMETER</p>
+            </div>
+
+            <!-- LOGIN -->
+            <section id="loginSection" class="auth-section">
+
+                <h2>Welcome Back</h2>
+                <p>Login to continue your running journey.</p>
+
+                <form id="loginForm">
+
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail"
+                           placeholder="Enter your email"
+                           autocomplete="email" required>
+
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword"
+                           placeholder="Enter your password"
+                           autocomplete="current-password" required>
+
+                    <button type="submit" id="loginBtn">
+                        LOGIN
+                    </button>
+
+                </form>
+
+                <button type="button"
+                        id="forgotPasswordBtn"
+                        class="text-button">
+                    Forgot Password?
+                </button>
+
+                <div class="signup-prompt">
+                    <p>Don't have an account?</p>
+
+                    <button type="button"
+                            id="showSignupBtn"
+                            class="signup-button">
+                        CREATE AN ACCOUNT
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- SIGNUP -->
+            <section id="signupSection"
+                     class="auth-section"
+                     hidden>
+
+                <h2>Create Account</h2>
+                <p>Start your running journey with RUNOVA.</p>
+
+                <form id="signupForm">
+
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName"
+                           placeholder="Enter your full name"
+                           autocomplete="name" required>
+
+                    <label for="signupEmail">Email Address</label>
+                    <input type="email" id="signupEmail"
+                           placeholder="Enter your email"
+                           autocomplete="email" required>
+
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           minlength="8" required>
+
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                           placeholder="Confirm your password"
+                           autocomplete="new-password"
+                           minlength="8" required>
+
+                    <button type="submit" id="signupBtn">
+                        CREATE ACCOUNT
+                    </button>
+
+                </form>
+
+                <div class="signup-prompt">
+                    <p>Already have an account?</p>
+
+                    <button type="button"
+                            id="showLoginBtn"
+                            class="text-button">
+                        BACK TO LOGIN
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- RESET PASSWORD -->
+            <section id="resetSection"
+                     class="auth-section"
+                     hidden>
+
+                <h2>Reset Password</h2>
+                <p>Enter your email to receive a password reset link.</p>
+
+                <form id="resetForm">
+
+                    <label for="resetEmail">Email Address</label>
+                    <input type="email" id="resetEmail"
+                           placeholder="Enter your registered email"
+                           autocomplete="email" required>
+
+                    <button type="submit" id="resetBtn">
+                        SEND RESET LINK
+                    </button>
+
+                </form>
+
+                <button type="button"
+                        id="backToLoginBtn"
+                        class="text-button">
+                    BACK TO LOGIN
+                </button>
+
+            </section>
+
+            <p id="authMessage"
+               class="auth-message"
+               role="status"
+               aria-live="polite"></p>
+
+        </div>
+    </main>
+
+
+    <!-- MAIN APPLICATION -->
+    <div id="appShell" hidden>
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div class="brand">
+                <span class="brand-icon">R</span>
+                RUNOVA
+            </div>
+
+            <span class="profile" id="headerRunnerName">
+                RUNNER
+            </span>
+
+        </header>
+
+
+        <!-- HOME PAGE -->
+        <main id="homePage"
+              class="container app-page">
+
+            <section class="welcome">
+                <p class="subtitle">YOUR RUNNING JOURNEY</p>
+                <h1>Keep Moving.<br>Keep Improving.</h1>
+                <p>Track every kilometer.</p>
+            </section>
+
+
+            <!-- DISTANCE STATISTICS -->
+            <section class="distance-card">
+
+                <p class="label">CURRENT DISTANCE</p>
+
+                <div class="distance">
+                    <span id="distance">0.00</span>
+                    <small>KM</small>
+                </div>
+
+                <div class="stats">
+
+                    <div>
+                        <p>DURATION</p>
+                        <h2 id="duration">00:00:00</h2>
+                    </div>
+
+                    <div>
+                        <p>AVG. PACE</p>
+                        <h2 id="pace">--:--</h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- RUN CONTROLS -->
+            <section class="run-controls">
+
+                <div class="activity-mode">
+
+                    <label for="activityMode">
+                        SELECT ACTIVITY
+                    </label>
+
+                    <select id="activityMode">
+                        <option value="Run">🏃 Run</option>
+                        <option value="Jogging">🏃‍♂️ Jogging</option>
+                        <option value="Walk">🚶 Walk</option>
+                        <option value="Trail Run">⛰️ Trail Run</option>
+                        <option value="Cycling">🚴 Cycling</option>
+                    </select>
+
+                </div>
+
+                <button type="button" id="startBtn">
+                    START RUN
+                </button>
+
+                <button type="button"
+                        id="stopBtn"
+                        disabled>
+                    FINISH RUN
+                </button>
+
+                <p id="gpsStatus">
+                    GPS is waiting...
+                </p>
+
+            </section>
+
+
+            <!-- LIVE GPS MAP -->
+            <section class="map-section">
+
+                <h2>LIVE GPS TRACKING</h2>
+
+                <div id="map"></div>
+
+            </section>
+
+
+            <!-- RECENT HISTORY -->
+            <section class="history-section">
+
+                <h2>ACTIVITY HISTORY</h2>
+
+                <div id="history">
+                    No activities yet.
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- ACTIVITIES PAGE -->
+        <main id="activitiesPage"
+              class="container app-page"
+              hidden>
+
+            <section class="welcome">
+                <p class="subtitle">YOUR PROGRESS</p>
+                <h1>Running<br>Activities</h1>
+                <p>Review your running history.</p>
+            </section>
+
+            <section class="history-section">
+
+                <h2>ALL ACTIVITIES</h2>
+
+                <div id="activitiesList">
+                    No activities yet.
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- PROFILE PAGE -->
+        <main id="profilePage"
+              class="container app-page"
+              hidden>
+
+            <section class="welcome">
+                <p class="subtitle">YOUR ACCOUNT</p>
+                <h1>Runner Profile</h1>
+                <p>Your personal running information.</p>
+            </section>
+
+            <section class="distance-card">
+
+                <h2 id="runnerName">RUNNER</h2>
+
+                <div class="stats">
+
+                    <div>
+                        <p>TOTAL RUNS</p>
+                        <h2 id="totalRuns">0</h2>
+                    </div>
+
+                    <div>
+                        <p>TOTAL DISTANCE</p>
+                        <h2>
+                            <span id="totalDistance">0.00</span> KM
+                        </h2>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <button type="button" id="logoutBtn">
+                LOG OUT
+            </button>
+
+        </main>
+
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav class="bottom-nav">
+
+            <button class="nav-btn active"
+                    type="button"
+                    data-page="homePage">
+                <span>⌂</span>
+                HOME
+            </button>
+
+            <button class="nav-btn"
+                    type="button"
+                    data-page="activitiesPage">
+                <span>▤</span>
+                ACTIVITIES
+            </button>
+
+            <button class="nav-btn"
+                    type="button"
+                    data-page="profilePage">
+                <span>♙</span>
+                PROFILE
+            </button>
+
+        </nav>
+
+    </div>
+
+
+    <!-- ACTIVITY DETAILS MODAL -->
+    <div id="activityDetailsModal"
+         class="activity-modal"
+         hidden>
+
+        <div class="activity-modal-content">
+
+            <button type="button"
+                    id="closeActivityDetails"
+                    class="close-modal"
+                    aria-label="Close activity details">
+                &times;
+            </button>
+
+            <p class="subtitle">RUNOVA HISTORY</p>
+
+            <h2>ACTIVITY DETAILS</h2>
+
+            <p id="detailActivityType">Run</p>
+
+            <p id="detailActivityDate">Activity date</p>
+
+            <!-- ACTIVITY STATISTICS -->
+            <div class="activity-detail-stats">
+
+                <div>
+                    <h3 id="detailDistance">0.00 KM</h3>
+                    <p>DISTANCE</p>
+                </div>
+
+                <div>
+                    <h3 id="detailDuration">00:00:00</h3>
+                    <p>DURATION</p>
+                </div>
+
+                <div>
+                    <h3 id="detailPace">--:--</h3>
+                    <p>AVG. PACE</p>
+                </div>
+
+            </div>
+
+            <!-- HISTORICAL ROUTE MAP -->
+            <h3>YOUR RUNNING ROUTE</h3>
+
+            <div id="activityDetailMap"></div>
+
+            <p id="detailMapMessage">
+                Activity route will appear here.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- LEAFLET MAP LIBRARY -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- RUNOVA JAVASCRIPT -->
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
