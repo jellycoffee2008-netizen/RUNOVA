@@ -31,13 +31,19 @@ jobs:
       - name: Install dependencies
         run: |
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets sharp
 
       - name: Initialize Capacitor
         run: npx cap init RUNOVA com.runova.app --web-dir=www
 
       - name: Add Android
         run: npx cap add android
+
+      - name: Generate RUNOVA App Icon
+        run: |
+          mkdir -p assets
+          node -e "require('sharp')('received_1015822547786650.jpeg').resize(1024,1024,{fit:'cover'}).png().toFile('assets/icon-only.png')"
+          npx capacitor-assets generate --android
 
       - name: Add Location Permissions
         run: |
