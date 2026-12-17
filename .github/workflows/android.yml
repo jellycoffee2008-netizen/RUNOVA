@@ -42,8 +42,8 @@ jobs:
       - name: Generate RUNOVA App Icon
         run: |
           mkdir -p assets
-          node -e "require('sharp')('received_1015822547786650.jpeg').resize(1024,1024,{fit:'cover'}).png().toFile('assets/icon-only.png')"
-          npx capacitor-assets generate --android
+          node -e "require('sharp')('received_1015822547786650.jpeg').resize(1024,1024,{fit:'cover'}).png().toFile('assets/logo.png')"
+          npx capacitor-assets generate --android --iconBackgroundColor '#081B33'
 
       - name: Add Location Permissions
         run: |
